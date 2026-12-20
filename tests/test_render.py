@@ -113,6 +113,12 @@ class TestMorningPaper(unittest.TestCase):
             self.assertIn("Piped Headline", rendered)
             self.assertNotIn("data:font/woff2;base64,", rendered)
 
+    def test_embedded_fonts_data_fallback_without_fonts_dir(self):
+        data = {"stories": [{"headline": "Offline Font Test", "body": "Rendered via fonts_data.py."}]}
+        out = rp.render_html(data, fonts_dir=Path("/nonexistent/fonts/dir"))
+        self.assertEqual(out.count("data:font/woff2;base64,"), 9)
+        self.assertIn("font-family: 'Chomsky'", out)
+
 
 if __name__ == "__main__":
     unittest.main()

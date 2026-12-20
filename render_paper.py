@@ -95,16 +95,42 @@ def parse_date_info(raw_date: Optional[str]) -> Tuple[str, str, int, int]:
     return (text.upper(), today.isoformat(), year, today.timetuple().tm_yday)
 
 
+def _load_embedded_fonts() -> Dict[str, str]:
+    """Load pure-text base64 WOFF2 payloads from sibling fonts_data.py if available."""
+    fonts_data_path = SCRIPT_DIR / "fonts_data.py"
+    if not fonts_data_path.is_file():
+        return {}
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("_morning_paper_fonts_data", str(fonts_data_path))
+        if spec and spec.loader:
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            data = getattr(mod, "EMBEDDED_FONTS", None)
+            if isinstance(data, dict):
+                return data
+    except Exception:
+        return {}
+    return {}
+
+
 def build_font_css(fonts_dir: Path, inline_fonts: bool = True) -> str:
     """Generate @font-face declarations with inline base64 WOFF2 data URIs."""
-    if not inline_fonts or not fonts_dir.exists():
+    if not inline_fonts:
         return ""
+    embedded: Optional[Dict[str, str]] = None
     rules: List[str] = []
     for family, weight, style, filename in FONT_SPECS:
+        b64: Optional[str] = None
         fpath = fonts_dir / filename
-        if not fpath.is_file():
+        if fpath.is_file():
+            b64 = base64.b64encode(fpath.read_bytes()).decode("ascii")
+        else:
+            if embedded is None:
+                embedded = _load_embedded_fonts()
+            b64 = embedded.get(filename)
+        if not b64:
             continue
-        b64 = base64.b64encode(fpath.read_bytes()).decode("ascii")
         rules.append(
             f"@font-face {{\n"
             f"  font-family: '{family}';\n"
