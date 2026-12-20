@@ -1,0 +1,179 @@
+{
+  "title": "The Morning Paper",
+  "motto": "All the News That's Fit to Print",
+  "date": "2026-12-20",
+  "location": "London",
+  "volume": "VOL. CLXXVI .... No. 61,104",
+  "edition_note": "London Edition",
+  "price": "8:30 A.M.",
+  "weather": {
+    "today": "variable cloudiness, high 9°C.",
+    "tonight": "mainly clear, remaining crisp, low 3°C.",
+    "tomorrow": "mix of clouds and winter sunshine, dry with light winds, high 10°C.",
+    "note": "Weather map, Page B12."
+  },
+  "stories": [
+    {
+      "id": "lead-rail",
+      "slot": "centerpiece",
+      "headline": "A Six-Hour Night Train That Rewrote the Commute",
+      "subhead": "Quiet Rails, Freight Carriages and a Morning Shift",
+      "byline": "This article is by Mara Chen, Oliver Grant and Elena Alvarez.",
+      "body": [
+        "At 5:48 on the morning before the winter solstice, commuters stepping onto the iron-arched concourse at Paddington noticed something unusual: the air smelled faintly of fresh bread rather than diesel exhaust.",
+        "Three hours earlier, a converted commuter train had glided silently down the same western tracks carrying refrigerated crates of produce, mail sacks, and pharmacy deliveries from regional depots straight into the heart of the city.",
+        "By 6:15, electric cargo trikes had cleared the last pallet from Platform 9, leaving the Victorian shed spotless before the first rush-hour express pulled in from Bristol.",
+        "For decades, urban planners treated passenger railways as dormant infrastructure between midnight and dawn, even as thousands of delivery vans clogged narrow streets just above the tunnels.",
+        "Now, a coalition of transit agencies across Britain, Switzerland and the Netherlands is proving that off-peak steel wheels can quietly absorb a third of downtown freight without laying a single new mile of track.",
+        "Shopkeepers along the pilot corridors report earlier stock arrivals and markedly quieter streets at daybreak. Residents near distribution ramps, once skeptical of overnight logistics, say the hum of electric rolling stock barely registers indoors.",
+        "Transport ministries in four additional capitals have requested engineering audits of their legacy commuter lines, signaling that Europe's oldest stations may soon double as its cleanest supply chains.",
+        "Yet rail unions and logistics firms still face delicate negotiations over overnight maintenance windows, track pricing, and who bears the cost of retrofitting century-old loading bays."
+      ],
+      "photo": "assets/hero_rail.jpg",
+      "caption_lead": "DAWN ARRIVAL",
+      "credit": "CLAIRE HENDERSON / THE MORNING PAPER",
+      "continuation": "Continued on Page A12"
+    },
+    {
+      "id": "right-horology",
+      "slot": "right_rail",
+      "headline": "CATHEDRAL CLOCK SAVED AFTER CENTURY OF SLOW DRIFT",
+      "subhead": "BRASS ESCAPEMENT RESTORED BY HAND",
+      "tertiary_deck": "Guild Craftsmen Spend Four Winters Rebuilding Gears Without Modern Alloys",
+      "byline": "This article is by Hannah Sterling, Thomas Mercer and Kate Reid.",
+      "body": [
+        "Two years after a hairline fracture stalled the 17th-century turret clock overlooking Salisbury's market square, master horologists lifted the last hand-cut brass wheel back into its wrought-iron frame on Saturday.",
+        "For more than four hundred years, the mechanism measured the rhythm of the town with a pendulum heavy enough to rattle the timber loft above the nave. By 2024, however, worn pinion teeth had caused the chime to drift nearly four minutes each week.",
+        "Rather than install a concealed electric drive, the cathedral chapter voted to commission a full mechanical restoration using traditional files, tallow lubricants and historic foundry bronze.",
+        "Working in an unheated stone tower through four winters, three apprentices and a retiring master clockmaker cataloged 412 separate components, photographing every chisel mark left by earlier generations.",
+        "The team discovered two previously unrecorded signatures scratched inside the main barrel — one dated 1741 and another from the winter of 1919, when a local blacksmith repaired a snapped winding chain after the armistice.",
+        "At noon yesterday, the restored escapement struck twelve clear notes across the frosted close, keeping time to within two seconds a week."
+      ],
+      "photo": "assets/clockmaker.jpg",
+      "caption": "Arthur Bellamy inspecting the restored brass escapement before reassembly.",
+      "credit": "SAMUEL HART / THE MORNING PAPER",
+      "continuation": "Continued on Page A14"
+    },
+    {
+      "id": "left-grids",
+      "slot": "left_rail",
+      "headline": "Grid Operators Race to Store Surplus Wind",
+      "subhead": "Thermal Bricks and Iron-Air Batteries Enter Utility Scale",
+      "byline": "This article is by Jonathan Walsh, Priya Nair and Lucas Meyer.",
+      "dateline": "EDINBURGH",
+      "body": [
+        "On gusty December nights across the North Sea, offshore turbines routinely generate more electricity than Britain's transmission lines can carry southward, forcing grid managers to pay wind farms to switch off.",
+        "That costly bottleneck has ignited an industrial race to build sprawling multi-day storage yards beside coastal substations — not with scarce lithium, but with heated firebricks, compressed air, and rusting iron.",
+        "At a former shipyard outside Leith, engineers this week energized a brick-filled thermal battery capable of holding 400 megawatt-hours of clean heat at temperatures exceeding 1,400 degrees Celsius.",
+        "When the wind drops and evening demand surges, blowers push air through glowing ceramic channels to spin conventional steam turbines, returning steady power to the grid for up to four consecutive days.",
+        "Energy regulators say multi-day storage could trim annual curtailment fees by more than £600 million before the end of the decade while stabilizing winter wholesale rates.",
+        "Analysts caution that several competing chemistries remain unproven past five years of heavy cycling. Still, utilities have already signed procurement deals covering six gigawatts of long-duration capacity.",
+        "For coastal towns once reliant on coal ports, the new storage depots offer an unexpected industrial revival anchored by familiar mechanical trades."
+      ],
+      "continuation": "Continued on Page A16"
+    },
+    {
+      "id": "lower-ocean",
+      "slot": "lower_left",
+      "headline": "Undersea Internet Cables Turn Into a Planetary Stethoscope",
+      "subhead": "Tiny Shifts in Laser Light Spot Quakes and Shifting Currents",
+      "byline": "By DEVON PATEL and JULIE TATE",
+      "body": [
+        "On a gray Tuesday morning off the coast of Cornwall, two marine engineers spliced a shoebox-sized optical interrogator onto a decommissioned transatlantic fiber-optic trunk.",
+        "Within minutes, the dormant glass thread began streaming faint acoustic vibrations from 3,000 meters below the surface — capturing distant subsea landslides, passing container ships, and the low-frequency songs of fin whales.",
+        "Because the technique uses existing telecommunications infrastructure, oceanographers can now monitor remote abyssal plains without deploying costly battery-powered seafloor buoys.",
+        "Seismologists testing the system near Portugal recorded a magnitude-4.2 tremor nine seconds earlier than land-based stations, a margin wide enough to halt high-speed trains and open firehouse doors.",
+        "Telecom carriers initially worried the scientific pulses might interfere with commercial traffic, but recent trials ran cleanly on unused 'dark' wavelengths alongside live banking and video feeds.",
+        "An international consortium plans to instrument twelve additional oceanic corridors by 2028."
+      ],
+      "photo": "assets/ocean_cable.jpg",
+      "caption": "Marine engineers inspecting a coiled acoustic-sensing cable aboard a North Atlantic survey vessel off Cornwall.",
+      "credit": "NORTH ATLANTIC MARINE SURVEY",
+      "continuation": "Continued on Page A15"
+    },
+    {
+      "id": "lower-books",
+      "slot": "lower_right_top",
+      "headline": "Neighborhood Bookshops Reclaim the Quiet Night",
+      "subhead": "Late-Evening Reading Rooms Draw Crowds Seeking Unplugged Hours",
+      "byline": "By CLARA HENDERSON",
+      "dateline": "LONDON",
+      "body": [
+        "Every Wednesday at 7 p.m., a small independent bookshop in Clerkenwell locks away its point-of-sale tablets, pours pots of chamomile tea, and invites forty strangers to read in complete silence.",
+        "What began two winters ago as a modest effort to offset quiet midweek sales has snowballed into a nationwide movement, with more than ninety shops across Britain now hosting ticketed evening reading salons.",
+        "Booksellers say patrons rarely treat the gatherings as lonely errands; instead, the gentle rustle of turning pages creates a shared civic calm that noisy coffeehouses and glowing screens struggle to match.",
+        "Publishers have taken notice, printing compact hardcover editions tailored specifically for coat pockets and evening lamps."
+      ],
+      "continuation": "Continued on Page A9"
+    }
+  ],
+  "captions": {
+    "lead-rail": "Commuters crossed the main concourse at Paddington Station at dawn on Saturday after an overnight freight trial cleared the platforms. Page A12."
+  },
+  "curveball": {
+    "kicker": "THE CURVEBALL",
+    "headline": "It's Not a Typo — Why 19th-Century Paris Sent Microfilm by Pigeon!",
+    "subhead": "How a Tiny Photographed Sheet Outsmarted an Entire Siege",
+    "byline": "By SOPAN REID",
+    "body": [
+      "Think cloud compression is a modern invention? During the bitter winter siege of 1870, Parisian officials needed a way to receive tens of thousands of dispatches across enemy lines without weighing down their only reliable couriers: homing pigeons.",
+      "Enter René Dagron, a stereoscopic photographer who escaped the encircled city by hot-air balloon and set up a makeshift darkroom in Tours.",
+      "Dagron photographed printed newspaper columns onto translucent collodion films no bigger than a postage stamp. Eighteen pellicles — holding over 40,000 messages — weighed barely half a gram and slipped effortlessly inside a single goose quill tied to a bird's tail feather.",
+      "Once a pigeon fluttered back to its Parisian loft, clerks soaked the films in ammonia, sandwiched them between glass plates, and projected giant glowing letters onto a wall with a magic lantern while teams of transcribers copied them down.",
+      "Historians estimate more than 100,000 official and private dispatches reached the city before the armistice — making pigeons the world's first high-bandwidth optical network."
+    ],
+    "continuation": "Continued on Page C4"
+  },
+  "word_of_the_day": {
+    "word": "apricity",
+    "pronunciation": "/əˈprɪs.ɪ.ti/",
+    "part_of_speech": "noun",
+    "definition": "The gentle warmth of the sun felt on a crisp winter day.",
+    "example": "Commuters lingered on the stone bridge, grateful for the unexpected apricity of late December.",
+    "etymology": "Latin apricitas, 'sunniness'"
+  },
+  "briefs": [
+    {
+      "section": "TRAVEL C7-9",
+      "headline": "36 Hours in Ghent",
+      "summary": "Canals, candlelit Flemish masters, and bicycle-lined medieval squares without the holiday crowds.",
+      "page": "PAGE C7"
+    },
+    {
+      "section": "SCIENCE B1-4",
+      "headline": "Alpine Glaciers Reveal Roman Timber",
+      "summary": "Archaeologists catalog remarkably preserved cedar bridge pilings emerging from high-altitude ice.",
+      "page": "PAGE B1"
+    },
+    {
+      "section": "INTERNATIONAL A4-8",
+      "headline": "Baltic Ports Standardize Shore Power",
+      "summary": "Nine maritime hubs agree on unified high-voltage plug rules so docked ferries can switch off engines.",
+      "page": "PAGE A6"
+    },
+    {
+      "section": "TECHNOLOGY B5-7",
+      "headline": "Local-First Tools Gain Momentum",
+      "summary": "Developers embrace offline-first software and bundled assets to avoid fragile external dependencies.",
+      "page": "PAGE B5"
+    },
+    {
+      "section": "CULTURE C1-5",
+      "headline": "Reviving Letterpress Broadsheets",
+      "summary": "Small community print shops see a surge in weekend workshops for hand-set metal type.",
+      "page": "PAGE C2"
+    },
+    {
+      "section": "SPORTS B8-10",
+      "headline": "Winter Fixtures Tighten the Table",
+      "summary": "A brisk run of December derbies leaves four clubs separated by only two points heading into Boxing Day.",
+      "page": "PAGE B8"
+    },
+    {
+      "section": "ARTS C6",
+      "headline": "Restoring Lost Jazz Broadcasts",
+      "summary": "Archivists uncover four decades of crisp mono radio sessions taped in London cellar clubs.",
+      "page": "PAGE C6"
+    }
+  ]
+}

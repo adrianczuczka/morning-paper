@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://morning-paper.local/schema.json",
+  "title": "Morning Paper Edition",
+  "description": "Input schema for render_paper.py. Also accepts a top-level JSON array of story/topic objects or strings.",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "default": "The Morning Paper",
+      "description": "Blackletter masthead title."
+    },
+    "motto": {
+      "type": "string",
+      "default": "All the News That's Fit to Print",
+      "description": "Short tagline inside the top-left boxed ear."
+    },
+    "date": {
+      "type": "string",
+      "description": "Edition date in ISO format (YYYY-MM-DD) or human-readable format."
+    },
+    "location": {
+      "type": "string",
+      "description": "City or region for the edition line and weather block."
+    },
+    "volume": {
+      "type": "string",
+      "description": "Optional folio volume/issue string (e.g. 'VOL. CLXXVI .... No. 61,103'). Auto-computed if omitted."
+    },
+    "edition_note": {
+      "type": "string",
+      "description": "Right-side folio note (e.g. 'London Edition', 'Late Edition')."
+    },
+    "price": {
+      "type": "string",
+      "description": "Right-side folio stamp (e.g. '8:30 A.M.', '$4.00', 'Free')."
+    },
+    "weather": {
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "object",
+          "properties": {
+            "location": { "type": "string" },
+            "summary": { "type": "string" },
+            "today": { "type": "string" },
+            "tonight": { "type": "string" },
+            "tomorrow": { "type": "string" },
+            "high": { "type": "string" },
+            "low": { "type": "string" },
+            "note": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "stories": {
+      "type": "array",
+      "description": "Main front-page stories (aliases: 'topics', 'articles'). First 6 fill the NYT broadsheet grid; extras overflow to the bottom digest.",
+      "items": {
+        "oneOf": [
+          { "type": "string" },
+          {
+            "type": "object",
+            "required": ["headline"],
+            "properties": {
+              "id": { "type": "string" },
+              "slot": {
+                "type": "string",
+                "enum": [
+                  "centerpiece",
+                  "right_rail",
+                  "left_rail",
+                  "lower_left",
+                  "lower_right_top",
+                  "lower_right_bottom"
+                ]
+              },
+              "headline": { "type": "string" },
+              "subhead": { "type": "string" },
+              "tertiary_deck": { "type": "string" },
+              "kicker": { "type": "string" },
+              "byline": { "type": "string" },
+              "dateline": { "type": "string" },
+              "body": {
+                "oneOf": [
+                  { "type": "string" },
+                  { "type": "array", "items": { "type": "string" } }
+                ]
+              },
+              "photo": {
+                "oneOf": [
+                  { "type": "string", "description": "Base64 data URI, local path, or direct https:// URL." },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "src": { "type": "string" },
+                      "caption": { "type": "string" },
+                      "caption_lead": { "type": "string" },
+                      "credit": { "type": "string" },
+                      "alt": { "type": "string" }
+                    }
+                  }
+                ]
+              },
+              "caption": { "type": "string" },
+              "caption_lead": { "type": "string" },
+              "credit": { "type": "string" },
+              "continuation": { "type": "string" },
+              "url": { "type": "string" }
+            }
+          }
+        ]
+      }
+    },
+    "captions": {
+      "description": "Optional top-level caption map (by story id, slot, or index) or list aligned with stories.",
+      "oneOf": [
+        { "type": "array" },
+        { "type": "object" }
+      ]
+    },
+    "curveball": {
+      "description": "Daily unexpected/quirky story or tidbit. Placed in the lower-right italic feature slot if open, or in a dedicated digest box.",
+      "oneOf": [
+        { "type": "string" },
+        { "type": "object" }
+      ]
+    },
+    "word_of_the_day": {
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "object",
+          "required": ["word"],
+          "properties": {
+            "word": { "type": "string" },
+            "pronunciation": { "type": "string" },
+            "part_of_speech": { "type": "string" },
+            "definition": { "type": "string" },
+            "example": { "type": "string" },
+            "etymology": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "briefs": {
+      "type": "array",
+      "description": "Short section digests for the 5-column bottom 'Inside the Paper' strip.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "section": { "type": "string" },
+          "headline": { "type": "string" },
+          "summary": { "type": "string" },
+          "page": { "type": "string" },
+          "photo": { "type": "string" },
+          "url": { "type": "string" }
+        }
+      }
+    },
+    "options": {
+      "type": "object",
+      "properties": {
+        "show_cmyk_bar": { "type": "boolean", "default": true },
+        "show_barcode": { "type": "boolean", "default": true },
+        "photo_fallback": { "type": "string", "enum": ["box", "hide"], "default": "box" },
+        "inline_fonts": { "type": "boolean", "default": true }
+      }
+    }
+  }
+}

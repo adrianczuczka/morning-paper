@@ -1,0 +1,51 @@
+{
+  "title": "The Morning Paper",
+  "date": "2026-12-20",
+  "location": "London",
+  "weather": "Bright winter sun with passing clouds, high 9°C, low 3°C.",
+  "stories": [
+    {
+      "headline": "Nighttime Tram Lines Take On Quiet City Deliveries",
+      "subhead": "Planners Test Cargo Carriages After Midnight to Ease Morning Traffic",
+      "byline": "By MARA CHEN",
+      "dateline": "ZURICH",
+      "body": [
+        "Across half a dozen European cities, transit authorities are converting retired passenger trams into silent overnight freight carriers that glide through downtown streets long before commuters wake.",
+        "Instead of dozens of diesel vans idling outside bakeries and bookshops at dawn, consolidated crates roll onto neighborhood micro-hubs by 5 a.m., where cargo bikes finish the final three blocks.",
+        "Early trials cut inner-city delivery noise by nearly a third and lowered peak morning congestion along narrow historic avenues."
+      ],
+      "continuation": "Continued on Page A8"
+    },
+    {
+      "headline": "SUBSEA CABLES NOW DOUBLE AS QUAKE SENSORS",
+      "subhead": "TINY LIGHT SHIFTS GIVE EARLY WARNING",
+      "byline": "By DEVON PATEL",
+      "body": [
+        "Geophysicists have turned existing transoceanic fiber-optic internet cables into thousands of miles of seafloor seismographs simply by measuring microscopic shifts in laser light.",
+        "Because the hardware sits on shore rather than under miles of saltwater, coastal networks can monitor undersea tremors in real time at a fraction of the cost of dedicated ocean buoys."
+      ]
+    },
+    {
+      "headline": "Why Independent Bookshops Are Adding Late-Night Reading Rooms",
+      "subhead": "A Quiet Counterweight to Loud Cafes and Endless Screens",
+      "byline": "By CLARA HENDERSON",
+      "dateline": "LONDON",
+      "body": [
+        "From Edinburgh to Bristol, neighborhood bookshops are keeping their lamps lit until 10 p.m., trading hurried browsing for quiet tables, herbal tea, and phone-free reading hours.",
+        "Owners say the experiment began as a winter experiment to survive slow Tuesday evenings and quickly turned into a weekly ritual with waiting lists."
+      ]
+    }
+  ],
+  "curveball": {
+    "headline": "The 19th-Century Pigeon Post That Used Microfilm",
+    "body": "During the 1870 Siege of Paris, photographer René Dagron shrank tens of thousands of dispatches onto tiny collodion films light enough for homing pigeons to carry in quills, projecting them onto walls with magic lanterns upon arrival."
+  },
+  "word_of_the_day": {
+    "word": "apricity",
+    "pronunciation": "/əˈprɪs.ɪ.ti/",
+    "part_of_speech": "noun",
+    "definition": "The warmth of the sun on a crisp winter day.",
+    "example": "She lingered on the stone steps, grateful for the unexpected apricity of late December.",
+    "etymology": "Latin apricitas, 'sunniness'"
+  }
+}
