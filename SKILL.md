@@ -56,3 +56,4 @@ Turn fresh news, curated topics, weather, a daily Curveball, and a Word of the D
 
 5. **Deliver to the User**
    Present `morning_paper.html` as a self-contained `.html` artifact (or save to the requested location) so the user can open and read the finished front page directly.
+   - **Publishing to GitHub Pages (when GitHub access is available):** Commit `edition.json` to `editions/YYYY-MM-DD.json` on `main`, or trigger the `Publish Morning Paper` workflow via `repository_dispatch` (`event_type: "publish-edition"`) or `workflow_dispatch` (`edition_json` input) so GitHub Actions deterministically renders and deploys the latest edition plus archive.

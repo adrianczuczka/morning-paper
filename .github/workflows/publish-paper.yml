@@ -1,0 +1,150 @@
+name: Publish Morning Paper
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "editions/**"
+      - "render_paper.py"
+      - "build_site.py"
+      - "fonts/**"
+      - "fonts_data.py"
+      - "examples/**"
+      - ".github/workflows/publish-paper.yml"
+  pull_request:
+    paths:
+      - "editions/**"
+      - "render_paper.py"
+      - "build_site.py"
+      - "fonts/**"
+      - "fonts_data.py"
+      - "tests/**"
+      - ".github/workflows/publish-paper.yml"
+  workflow_dispatch:
+    inputs:
+      edition_json:
+        description: "Optional JSON string for a new edition (leave blank to rebuild existing editions)"
+        required: false
+        type: string
+      edition_date:
+        description: "Optional YYYY-MM-DD date override for the filename"
+        required: false
+        type: string
+      slug:
+        description: "Optional filename slug override (defaults to edition date)"
+        required: false
+        type: string
+      commit_edition:
+        description: "Commit the dispatched edition JSON to editions/ on main"
+        required: false
+        default: true
+        type: boolean
+  repository_dispatch:
+    types:
+      - publish-edition
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Ingest edition from workflow_dispatch
+        id: ingest_workflow
+        if: github.event_name == 'workflow_dispatch' && inputs.edition_json != ''
+        env:
+          EDITION_JSON: ${{ inputs.edition_json }}
+          EDITION_DATE: ${{ inputs.edition_date }}
+          EDITION_SLUG: ${{ inputs.slug }}
+          COMMIT_EDITION: ${{ inputs.commit_edition }}
+        run: |
+          args=(ingest --input-env EDITION_JSON --github-output "$GITHUB_OUTPUT")
+          if [ -n "$EDITION_DATE" ]; then
+            args+=(--edition-date "$EDITION_DATE")
+          fi
+          if [ -n "$EDITION_SLUG" ]; then
+            args+=(--slug "$EDITION_SLUG")
+          fi
+          if [ -n "$COMMIT_EDITION" ]; then
+            args+=(--commit-edition "$COMMIT_EDITION")
+          fi
+          python3 build_site.py "${args[@]}"
+
+      - name: Ingest edition from repository_dispatch
+        id: ingest_repo
+        if: github.event_name == 'repository_dispatch'
+        run: |
+          python3 build_site.py ingest \
+            --github-event-path "$GITHUB_EVENT_PATH" \
+            --github-output "$GITHUB_OUTPUT"
+
+      - name: Run test suite
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Build static site
+        run: |
+          python3 build_site.py build \
+            --editions-dir editions \
+            --output-dir _site \
+            --fallback-edition examples/full_edition.json
+
+      - name: Commit ingested edition to main
+        if: >-
+          github.ref == 'refs/heads/main' && (
+            (github.event_name == 'workflow_dispatch' && steps.ingest_workflow.outputs.commit_edition == 'true') ||
+            (github.event_name == 'repository_dispatch' && steps.ingest_repo.outputs.commit_edition == 'true')
+          )
+        env:
+          EDITION_PATH: ${{ steps.ingest_workflow.outputs.edition_path || steps.ingest_repo.outputs.edition_path }}
+          EDITION_SLUG: ${{ steps.ingest_workflow.outputs.edition_slug || steps.ingest_repo.outputs.edition_slug }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$EDITION_PATH"
+          if git diff --cached --quiet; then
+            echo "Edition $EDITION_PATH is unchanged; skipping commit."
+          else
+            git commit -m "Publish Morning Paper edition ${EDITION_SLUG}"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Setup Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

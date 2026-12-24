@@ -68,6 +68,31 @@ You don't need every field — even a quick list of topics renders a balanced fr
 }
 ```
 
+## Publishing to GitHub Pages (GitHub Actions)
+
+The repository includes a deterministic static site builder (`build_site.py`) and GitHub Actions workflow (`.github/workflows/publish-paper.yml`) that renders every JSON edition in `editions/` and deploys the site to GitHub Pages:
+
+- `index.html` – latest edition at the site root
+- `archive.html` – reverse-chronological archive of all editions
+- `editions/<slug>.html` and `editions/<slug>.json` – permalinks and source JSON
+- `manifest.json` – machine-readable edition index
+
+An agent (or script) can trigger a deterministic build and deploy in three ways:
+
+1. **Commit an edition JSON to `editions/YYYY-MM-DD.json` on `main`** (via `git push` or the GitHub Contents API).
+2. **Trigger `repository_dispatch` (`event_type: "publish-edition"`)** with the edition JSON in `client_payload`:
+   ```bash
+   gh api repos/adrianczuczka/morning-paper/dispatches --input payload.json
+   ```
+   where `payload.json` is `{"event_type": "publish-edition", "client_payload": {"edition": { ... }}}`. The workflow validates the JSON, commits `editions/<date>.json` to `main`, rebuilds the archive, and deploys to GitHub Pages.
+3. **Trigger `workflow_dispatch`** via `gh workflow run publish-paper.yml` with an optional `edition_json` input (or with no inputs to rebuild all existing editions).
+
+To build the static site locally:
+
+```bash
+python3 build_site.py build --editions-dir editions --output-dir _site --fallback-edition examples/full_edition.json
+```
+
 ## Using as a Custom Skill
 
 This directory already includes a `SKILL.md` and `schema.json` alongside `render_paper.py` and `fonts/`, so it can be zipped or pushed to GitHub and installed directly as a custom skill for an automated 8:30 AM Morning Paper workflow.
